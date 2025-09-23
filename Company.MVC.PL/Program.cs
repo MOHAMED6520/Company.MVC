@@ -1,3 +1,7 @@
+using Company.MVC.BLL;
+using Company.MVC.DAL.Data.Contexts;
+using Microsoft.EntityFrameworkCore;
+
 namespace Company.MVC.PL
 {
     public class Program
@@ -8,7 +12,11 @@ namespace Company.MVC.PL
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
-
+            builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
+            builder.Services.AddDbContext<CompanyDbContext>(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -23,8 +31,6 @@ namespace Company.MVC.PL
             app.UseStaticFiles();
 
             app.UseRouting();
-
-            app.UseAuthorization();
 
             app.MapControllerRoute(
                 name: "default",
