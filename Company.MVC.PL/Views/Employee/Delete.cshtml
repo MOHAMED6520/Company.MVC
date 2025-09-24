@@ -1,0 +1,57 @@
+﻿@model EmployeeActionsDto
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Delete Department</h1>
+
+<br />
+<br />
+
+<form asp-action="Delete">
+    <div class="my-3">
+        <lable asp-for="Name" class="col-form-label ">Name</lable>
+        <input asp-for="Name" class="form-control" readonly />
+    </div>
+    <div class="my-3">
+        <lable asp-for="Age" class="col-form-label ">Age</lable>
+        <input asp-for="Age" class="form-control" readonly />
+    </div>
+    <div class="my-3">
+        <lable asp-for="Email" class="col-form-label ">Email</lable>
+        <input asp-for="Email" class="form-control" readonly/>
+    </div>
+    <div class="my-3">
+        <lable asp-for="Address" class="col-form-label ">Address</lable>
+        <input asp-for="Address" class="form-control" readonly />
+    </div>
+    <div class="my-3">
+        <lable asp-for="Phone" class="col-form-label ">Phone</lable>
+        <input asp-for="Phone" class="form-control" readonly/>
+    </div>
+    <div class="my-3">
+        <lable asp-for="Salary" class="col-form-label ">Salary</lable>
+        <input asp-for="Salary" class="form-control" readonly/>
+    </div>
+    <div class="my-3">
+        <input asp-for="IsActive" class="form-check" readonly />
+        <lable asp-for="IsActive" class="col-form-label ">IsActive</lable>
+    </div>
+    <div class="my-3">
+        <input asp-for="IsDeleted" class="form-check" readonly />
+        <lable asp-for="IsDeleted" class="col-form-label ">IsDeleted</lable>
+    </div>
+    <div class="my-3">
+        <lable asp-for="HiringDate" class="col-form-label ">HiringDate</lable>
+        <input asp-for="HiringDate" class="form-control" readonly />
+    </div>
+    <div class="my-3">
+        <lable asp-for="CreateAt" class="col-form-label ">Create At</lable>
+        <input asp-for="CreateAt" class="form-control" readonly />
+    </div>
+    <div class="my-3">
+        <input type="submit" value="Delete" class="btn btn-danger" />
+        <a asp-action="Index" class="btn btn-light">Back To List</a>
+    </div>
+
+</form>

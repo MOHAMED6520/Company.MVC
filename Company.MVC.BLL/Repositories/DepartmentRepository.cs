@@ -1,4 +1,5 @@
-﻿using Company.MVC.DAL.Data.Contexts;
+﻿using Company.MVC.BLL.Repositories;
+using Company.MVC.DAL.Data.Contexts;
 using Company.MVC.DAL.Models;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -9,45 +10,12 @@ using System.Threading.Tasks;
 
 namespace Company.MVC.BLL
 {
-    public class DepartmentRepository : IDepartmentRepository
+    public class DepartmentRepository :GenericRepositry<Department>, IDepartmentRepository
     {
-        private readonly CompanyDbContext _Context;
-        public DepartmentRepository(CompanyDbContext context)
+        public DepartmentRepository(CompanyDbContext context) : base(context)
         {
-            _Context = context;
+
         }
-        public IEnumerable<Department> GetAll()
-        {
-            return _Context.Departments;
-        }
-
-        public Department? Get(int id)
-        {
-            return _Context.Departments.Find(id);
-        }
-
-        public int Add(Department model)
-        {
-            _Context.Departments.Add(model);
-            return _Context.SaveChanges();
-        }
-
-        public int Update(Department model)
-        {
-            _Context.Departments.Update(model);
-            return _Context.SaveChanges();
-        }
-
-        public int Delate(Department model)
-        {
-            _Context.Departments.Remove(model);
-            return _Context.SaveChanges();
-        }
-
-
-
-
-
 
     }
 }
