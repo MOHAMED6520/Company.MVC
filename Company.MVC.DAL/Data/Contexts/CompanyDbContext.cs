@@ -23,5 +23,6 @@ namespace Company.MVC.DAL.Data.Contexts
             base.OnModelCreating(modelBuilder);
         }
         public DbSet<Department> Departments { get; set; }
+        public DbSet<Employee> Employees { get; set; }
     }
 }
