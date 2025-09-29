@@ -1,6 +1,7 @@
 ﻿using Company.MVC.BLL.Interfaces;
 using Company.MVC.DAL.Data.Contexts;
 using Company.MVC.DAL.Models;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,6 +19,10 @@ namespace Company.MVC.BLL.Repositories
         }
         public IEnumerable<T> GetAll()
         {
+            if (typeof(T) == typeof(Employee))
+            {
+                return (IEnumerable<T>)_Context.Employees.Include(E => E.WorkFor);
+            }
             return _Context.Set<T>();
         }
 

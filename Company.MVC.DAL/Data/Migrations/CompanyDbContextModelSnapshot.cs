@@ -89,9 +89,29 @@ namespace Company.MVC.DAL.Data.Migrations
                     b.Property<decimal>("Salary")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<int?>("WorkForId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
+                    b.HasIndex("WorkForId");
+
                     b.ToTable("Employees");
+                });
+
+            modelBuilder.Entity("Company.MVC.DAL.Models.Employee", b =>
+                {
+                    b.HasOne("Company.MVC.DAL.Models.Department", "WorkFor")
+                        .WithMany("Employees")
+                        .HasForeignKey("WorkForId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("WorkFor");
+                });
+
+            modelBuilder.Entity("Company.MVC.DAL.Models.Department", b =>
+                {
+                    b.Navigation("Employees");
                 });
 #pragma warning restore 612, 618
         }

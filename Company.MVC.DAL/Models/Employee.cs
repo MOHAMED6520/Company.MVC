@@ -18,7 +18,8 @@ namespace Company.MVC.DAL.Models
         public bool IsDeleted { get; set; }
         public DateTime HiringDate { get; set; }
         public DateTime CreateAt { get; set; }
-
+        public int? WorkForId { get; set; }
+        public Department WorkFor { get; set; }
 
     }
 }

@@ -4,7 +4,12 @@
 }
 
 <h1>All Department</h1>
-
+@{
+    if (TempData["Massege"] is not null)
+    {
+        <div class="M-4 alert alert-info">@TempData["Massege"] </div>
+    }
+}
 <br />
 <br />
 

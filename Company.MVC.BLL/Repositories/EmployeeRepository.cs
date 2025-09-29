@@ -11,10 +11,17 @@ namespace Company.MVC.BLL.Repositories
 {
     public class EmployeeRepository :GenericRepositry<Employee>, IEmployeeRepository
     {
+        private readonly CompanyDbContext _Context;
+
         public EmployeeRepository(CompanyDbContext context):base(context)
         {
-            
+            _Context = context;
         }
 
+        public IEnumerable<Employee> GetByName(string Name)
+        {
+            return _Context.Employees.Where(E => E.Name.ToLower().Contains(Name.ToLower()));
+
+        }
     }
 }

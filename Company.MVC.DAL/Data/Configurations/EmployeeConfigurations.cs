@@ -15,7 +15,10 @@ namespace Company.MVC.DAL.Data.Configurations
         {
             builder.Property(E => E.Name).IsRequired();
             builder.Property(E => E.Salary).HasColumnType("decimal(18,2)");
-
+            builder.HasOne(E => E.WorkFor)
+                   .WithMany(D => D.Employees)
+                   .HasForeignKey(E => E.WorkForId)
+                   .OnDelete(DeleteBehavior.SetNull);
         }
     }
 }
