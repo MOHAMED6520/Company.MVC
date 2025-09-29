@@ -2,7 +2,10 @@ using Company.MVC.BLL;
 using Company.MVC.BLL.Interfaces;
 using Company.MVC.BLL.Repositories;
 using Company.MVC.DAL.Data.Contexts;
+using Company.MVC.PL.Dtos;
+using Company.MVC.PL.Mapping;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Company.MVC.PL
 {
@@ -20,6 +23,8 @@ namespace Company.MVC.PL
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
             });
+            builder.Services.AddAutoMapper(M=>M.AddProfile(new EmployeeProfile()));
+            builder.Services.AddAutoMapper(M=>M.AddProfile(new DepartmentProfile()));
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.

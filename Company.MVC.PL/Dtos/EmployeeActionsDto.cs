@@ -24,6 +24,7 @@ namespace Company.MVC.PL.Dtos
         public DateTime HiringDate { get; set; }
         [DisplayName("Date Of Create")]
         public DateTime CreateAt { get; set; }
+        public int? WorkForId { get; set; }
 
     }
 }

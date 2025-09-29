@@ -14,5 +14,6 @@ namespace Company.MVC.BLL.Interfaces
         //int Add(Employee model);
         //int Update(Employee model);
         //int Delate(Employee model);
+        IEnumerable<Employee> GetByName(string Name);
     }
 }
