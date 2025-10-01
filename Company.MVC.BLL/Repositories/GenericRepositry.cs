@@ -17,36 +17,33 @@ namespace Company.MVC.BLL.Repositories
         {
             _Context = context;
         }
-        public IEnumerable<T> GetAll()
+        public async Task<IEnumerable<T>> GetAllAsync()
         {
             if (typeof(T) == typeof(Employee))
             {
-                return (IEnumerable<T>)_Context.Employees.Include(E => E.WorkFor);
+                return (IEnumerable<T>)await _Context.Employees.Include(E => E.WorkFor).ToListAsync();
             }
             return _Context.Set<T>();
         }
 
-        public T? Get(int id)
+        public async Task<T?> GetAsync(int id)
         {
-            return _Context.Set<T>().Find(id);
+            return await _Context.Set<T>().FindAsync(id);
         }
 
-        public int Add(T model)
+        public async Task AddAsync(T model)
         {
-            _Context.Set<T>().Add(model);
-            return _Context.SaveChanges();
+           await _Context.Set<T>().AddAsync(model);
         }
 
-        public int Update(T model)
+        public void Update(T model)
         {
             _Context.Set<T>().Update(model);
-            return _Context.SaveChanges();
         }
 
-        public int Delete(T model)
+        public void Delete(T model)
         {
             _Context.Set<T>().Remove(model);
-            return _Context.SaveChanges();
         }
     }
 }

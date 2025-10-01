@@ -25,6 +25,7 @@ namespace Company.MVC.PL.Dtos
         [DisplayName("Date Of Create")]
         public DateTime CreateAt { get; set; }
         public int? WorkForId { get; set; }
-
+        public IFormFile? Image { get; set; }
+        public string? ImageName { get; set; }
     }
 }

@@ -1,26 +1,30 @@
 ﻿using AutoMapper;
 using Company.MVC.BLL;
+using Company.MVC.BLL.Interfaces;
 using Company.MVC.DAL.Models;
 using Company.MVC.PL.Dtos;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.DotNet.Scaffolding.Shared.Messaging;
+using System.Threading.Tasks;
 
 namespace Company.MVC.PL.Controllers
 {
     public class DepartmentController : Controller
     {
-        private readonly IDepartmentRepository _departmentRepository;
+        //private readonly IDepartmentRepository _departmentRepository;
+        private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
-        public DepartmentController(IDepartmentRepository departmentRepository , IMapper mapper)
+        public DepartmentController(/*IDepartmentRepository departmentRepository*/ IUnitOfWork unitOfWork , IMapper mapper)
         {
-            _departmentRepository = departmentRepository;
+            //_departmentRepository = departmentRepository;
+            _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
         [HttpGet]
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            var departments = _departmentRepository.GetAll();
+            var departments = await _unitOfWork.departmentRepository.GetAllAsync();
             return View(departments);
         }
 
@@ -32,7 +36,7 @@ namespace Company.MVC.PL.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create(DepartmentActionDto model)
+        public async Task<IActionResult> Create(DepartmentActionDto model)
         {
             if (ModelState.IsValid)
             {
@@ -43,7 +47,8 @@ namespace Company.MVC.PL.Controllers
                 //    Name = model.Name,
                 //    CreateAt = model.CreateAt
                 //};
-                var Count = _departmentRepository.Add(department);
+                 await _unitOfWork.departmentRepository.AddAsync(department);
+                var Count =await _unitOfWork.CompleteAsync();
                 if (Count > 0)
                 {
                     TempData["Massege"] = $"New Department has created";
@@ -53,22 +58,22 @@ namespace Company.MVC.PL.Controllers
             return View(model);
         }
         [HttpGet]
-        public IActionResult Details(int?id , string ViewName = "Details")
+        public async Task<IActionResult> Details(int?id , string ViewName = "Details")
         {
             if (id is null) return BadRequest("Invalid Id");
-            var department = _departmentRepository.Get(id.Value);
+            var department =await _unitOfWork.departmentRepository.GetAsync(id.Value);
             if (department == null) return NotFound(new { StatusCode = 400, Message = $"Department with id {id} Not Found" });
             var model = _mapper.Map<DepartmentActionDto>(department);
             return View(ViewName, model );
         }
         [HttpGet]
-        public IActionResult Edit(int? id )
+        public async Task<IActionResult> Edit(int? id )
         {
-            return Details(id, "Edit");
+            return await Details(id, "Edit");
         }
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit([FromRoute]int id , DepartmentActionDto model)
+        public async Task<IActionResult> Edit([FromRoute]int id , DepartmentActionDto model)
         {
             if (ModelState.IsValid)
             {
@@ -76,7 +81,9 @@ namespace Company.MVC.PL.Controllers
               
                 department.Id = id;
 
-                var Count = _departmentRepository.Update(department);
+               _unitOfWork.departmentRepository.Update(department);
+                var Count =await _unitOfWork.CompleteAsync();
+
                 if (Count > 0)
                 {
                     TempData["Massege"] = $"Employee With Name {model.Name} Is Updated";
@@ -87,17 +94,19 @@ namespace Company.MVC.PL.Controllers
         }
 
         [HttpGet]
-        public IActionResult Delete(int? id)
+        public async Task<IActionResult> Delete(int? id)
         {
-            return Details(id, "Delete");
+            return await Details(id, "Delete");
         }
         [HttpPost]
-        public IActionResult Delete([FromRoute] int id, DepartmentActionDto model)
+        public async Task<IActionResult> Delete([FromRoute] int id, DepartmentActionDto model)
         {
             var department = _mapper.Map<Department>(model);
             department.Id = id;
-            var Count = _departmentRepository.Delete(department);
-                    return RedirectToAction(nameof(Index));
+            _unitOfWork.departmentRepository.Delete(department);
+            var Count =await _unitOfWork.CompleteAsync();
+
+            return RedirectToAction(nameof(Index));
         }
     }
 }
