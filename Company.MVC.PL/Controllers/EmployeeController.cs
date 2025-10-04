@@ -4,25 +4,23 @@ using Company.MVC.BLL.Interfaces;
 using Company.MVC.DAL.Models;
 using Company.MVC.PL.Dtos;
 using Company.MVC.PL.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.DotNet.Scaffolding.Shared.Messaging;
 using System.Threading.Tasks;
 
 namespace Company.MVC.PL.Controllers
 {
+    [Authorize]
     public class EmployeeController : Controller
     {
    
 
-        //private readonly IEmployeeRepository _employeeRepository;
-        //private readonly IDepartmentRepository _department;
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
-        public EmployeeController(/*IEmployeeRepository employee , IDepartmentRepository department*/ IUnitOfWork unitOfWork, IMapper mapper)
+        public EmployeeController(IUnitOfWork unitOfWork, IMapper mapper)
         {
-            //_employeeRepository=employee;
-            //_department = department;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }

@@ -3,21 +3,22 @@ using Company.MVC.BLL;
 using Company.MVC.BLL.Interfaces;
 using Company.MVC.DAL.Models;
 using Company.MVC.PL.Dtos;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.DotNet.Scaffolding.Shared.Messaging;
 using System.Threading.Tasks;
 
 namespace Company.MVC.PL.Controllers
 {
+    [Authorize]
     public class DepartmentController : Controller
     {
-        //private readonly IDepartmentRepository _departmentRepository;
+
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
 
-        public DepartmentController(/*IDepartmentRepository departmentRepository*/ IUnitOfWork unitOfWork , IMapper mapper)
+        public DepartmentController( IUnitOfWork unitOfWork , IMapper mapper)
         {
-            //_departmentRepository = departmentRepository;
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
@@ -41,12 +42,6 @@ namespace Company.MVC.PL.Controllers
             if (ModelState.IsValid)
             {
                 var department= _mapper.Map<Department>(model);
-                //var department = new Department()
-                //{
-                //    Code = model.Code,
-                //    Name = model.Name,
-                //    CreateAt = model.CreateAt
-                //};
                  await _unitOfWork.departmentRepository.AddAsync(department);
                 var Count =await _unitOfWork.CompleteAsync();
                 if (Count > 0)
