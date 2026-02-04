@@ -1,4 +1,5 @@
-﻿using Company.MVC.DAL.Models;
+﻿using Company.MVC.BLL.Interfaces;
+using Company.MVC.DAL.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,13 +8,8 @@ using System.Threading.Tasks;
 
 namespace Company.MVC.BLL
 {
-    public interface IDepartmentRepository
+    public interface IDepartmentRepository: IGenericRepositry<Department>
     {
-        IEnumerable<Department> GetAll();
-        Department? Get(int id);
-        int Add(Department model);
-        int Update(Department model);
-        int Delate(Department model);
 
     }
 }

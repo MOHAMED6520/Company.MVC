@@ -1,0 +1,63 @@
+﻿@model EmployeeActionsDto
+@{
+    var department = new SelectList(ViewData["Department"] as IEnumerable<Department>, "Id", "Name");
+}
+<div class="my-3">
+    <lable asp-for="Name" class="col-form-label ">Name</lable>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div class="my-3">
+    <lable asp-for="Age" class="col-form-label ">Age</lable>
+    <input asp-for="Age" class="form-control" />
+    <span asp-validation-for="Age" class="text-danger"></span>
+</div>
+<div class="my-3">
+    <lable asp-for="Email" class="col-form-label ">Email</lable>
+    <input asp-for="Email" class="form-control" />
+    <span asp-validation-for="Email" class="text-danger"></span>
+</div>
+<div class="my-3">
+    <lable asp-for="Address" class="col-form-label ">Address</lable>
+    <input asp-for="Address" class="form-control" />
+    <span asp-validation-for="Address" class="text-danger"></span>
+</div>
+<div class="my-3">
+    <lable asp-for="Phone" class="col-form-label ">Phone</lable>
+    <input asp-for="Phone" class="form-control" />
+    <span asp-validation-for="Phone" class="text-danger"></span>
+</div>
+<div class="my-3">
+    <lable asp-for="Salary" class="col-form-label ">Salary</lable>
+    <input asp-for="Salary" class="form-control" />
+    <span asp-validation-for="Salary" class="text-danger"></span>
+</div>
+<div class="my-3">
+    <input asp-for="IsActive" class="form-check" />
+    <lable asp-for="IsActive" class="col-form-label ">IsActive</lable>
+</div>
+<div class="my-3">
+    <input asp-for="IsDeleted" class="form-check" />
+    <lable asp-for="IsDeleted" class="col-form-label ">IsDeleted</lable>
+</div>
+<div class="my-3">
+    <lable asp-for="HiringDate" class="col-form-label ">HiringDate</lable>
+    <input asp-for="HiringDate" class="form-control" />
+    <span asp-validation-for="HiringDate" class="text-danger"></span>
+</div>
+<div class="my-3">
+    <lable asp-for="CreateAt" class="col-form-label ">Create At</lable>
+    <input asp-for="CreateAt" class="form-control" />
+    <span asp-validation-for="CreateAt" class="text-danger"></span>
+</div>
+<div class="my-3">
+    <lable asp-for="WorkForId" class="col-form-label ">WorkForId</lable>
+   <select asp-for="WorkForId" asp-items="department " class="form-select">
+    <option value=@null>-- All Department </option>
+</select>
+    <div class="my-3">
+        <lable asp-for="Image" class="col-form-label ">Image</lable>
+        <input asp-for="Image" class="form-control" />
+        
+    </div>
+</div>

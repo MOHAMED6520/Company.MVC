@@ -1,0 +1,105 @@
+﻿@model IEnumerable<Employee>
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>All Employee</h1>
+<br />
+<br />
+@{
+    if (TempData["Massege"] is not null)
+    {
+        <div class="M-4 alert alert-info">@TempData["Massege"] </div>
+    }
+}
+
+<form >
+    <div class="container m-4">
+    <div class="row">
+            <div class="col-8">
+            <input placeholder="Search By Name" name="SearchInput" class="form-control"/>
+        </div>
+        <div class="col-4">
+            <input type="submit" class="btn btn-success" value="Search"/>
+        </div>
+    </div>
+    </div>
+    </form>
+<a asp-action="Create" class="btn btn-primary">Create Employee</a>
+
+<br />
+<br />
+
+@if (Model.Count() > 0)
+{
+    <table class="table table-hover table-striped">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Department</th>
+                <th>Email</th>
+                <th>Address</th>
+                <th>Phone</th>
+                <th>Salary</th>
+                <th>IsActive</th>
+                <th>IsDeleted</th>
+                <th>@Html.DisplayNameFor(E=>E.HiringDate)</th>
+                <th>@Html.DisplayNameFor(E=>E.CreateAt)</th>
+                <th>Details</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        <img src="~/Files/Images/@item.ImageName " width="100" height="100" class="img-fluid rounded-circle" />
+                    </td>
+                    <td>@item.Name</td>
+                    <td>@item.Age</td>
+                    @{
+                        if(item.WorkForId is not null)
+                        {
+                            <td>@item.WorkFor?.Name</td>
+                        }
+                        else
+                        {
+                            <td>No Department</td>
+                        }
+                    }
+                  
+                    <td>@item.Email</td>
+                    <td>@item.Address</td>
+                    <td>@item.Phone</td>
+                    <td>@item.Salary</td>
+                    <td>@item.IsActive</td>
+                    <td>@item.IsDeleted</td>
+                    <td>@item.HiringDate</td>
+                    <td>@item.CreateAt</td>
+
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-warning">Details</a>
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-success">Update</a>
+                    </td>
+                    <td>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="mt-4 alert alert-success">
+        <h4>
+            There are no Employees :(
+        </h4>
+    </div>
+}
